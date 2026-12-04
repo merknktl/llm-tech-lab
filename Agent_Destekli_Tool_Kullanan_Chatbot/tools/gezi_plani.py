@@ -5,6 +5,8 @@ from langchain.tools import tool
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
+from services.utils import limit_int
+
 _parser = StrOutputParser()
 
 _plan_prompt = ChatPromptTemplate.from_messages(
@@ -52,11 +54,7 @@ def gezi_plani_olustur(
     Parametre: ilgi_alanlari - virgulle ayrilmis ilgi alanlari
     Parametre: ek_bilgi - hava durumu veya etkinlik ozeti (opsiyonel)
     """
-    try:
-        gun = int(float(gun_sayisi.strip()))
-    except (TypeError, ValueError):
-        gun = 3
-    gun = max(1, min(14, gun))
+    gun = limit_int(gun_sayisi, default=3, minimum=1, maximum=14)
 
     return _plan_chain_al().invoke(
         {

@@ -70,7 +70,6 @@ def tatil_butcesi_hesapla(
 
     daily = tablo["konfor_gunluk_try"][comfort]
     gunluk_kisi = sum(daily.values()) * city_factor
-    gunluk_toplam = gunluk_kisi * people
     konaklama_toplam = daily["konaklama"] * city_factor * nights
     yemek_toplam = daily["yemek"] * city_factor * people * nights
     aktivite_toplam = daily["ulasim_aktivite"] * city_factor * people * nights
