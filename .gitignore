@@ -1,0 +1,21 @@
+# Gizli anahtarlar (GROQ vb.)
+.env
+.env.*
+!.env.example
+
+.venv/
+.venv_gezi/
+venv/
+__pycache__/
+chroma_db/
+
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+
+.idea/
+.vscode/
+*.iml

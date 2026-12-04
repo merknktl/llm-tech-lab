@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "827306658792",
+    "project_id": "gezicuzdani-90f60",
+    "storage_bucket": "gezicuzdani-90f60.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:827306658792:android:f64b6b5fcb83f43ca8325d",
+        "android_client_info": {
+          "package_name": "com.example.gezicuzdani"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCi66ANqSMG3WLujS3FZsT_X-aon5hMuHM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

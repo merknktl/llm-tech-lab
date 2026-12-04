@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripMind | Tatil Planlama Asistani</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="layout">
+    <section class="hero">
+      <p class="badge">TripMind</p>
+      <h1>Tatil Planlama Asistani</h1>
+      <p class="sub">Hava durumunu, ucretli ve ucretsiz etkinlikleri kontrol ederek gezi onerisi olusturur.</p>
+    </section>
+
+    <section class="grid">
+      <form method="post" class="panel">
+        <div class="panel-header">
+          <h2>Sorgu Merkezi</h2>
+          <span class="dot"></span>
+        </div>
+
+        {% if not api_key_exists %}
+          <div class="warn">Uyari: <code>GROQ_API_KEY</code> bulunamadi. Islem yapmak icin .env dosyasina ekleyin.</div>
+        {% endif %}
+
+        <label for="user_input">Tatil sorusu</label>
+        <textarea id="user_input" name="user_input" rows="8" placeholder="Ornek: Istanbul icin 3 gunluk tatil plani yap. Hava durumunu ve ucretsiz etkinlikleri kontrol et.">{{ user_input }}</textarea>
+
+        <button type="submit">Plan Olustur</button>
+
+        <div class="examples">
+          <p>Ornek sorgular:</p>
+          {% for item in suggestions %}
+            <div class="example-item">{{ item }}</div>
+          {% endfor %}
+        </div>
+      </form>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Asistan Sonucu</h2>
+        </div>
+        <pre>{{ result or "Henuz bir sorgu calistirilmadi." }}</pre>
+
+        {% if debug_info %}
+          <div class="debug">
+            <p>Kullanilan araclar: {{ debug_info.tools|join(", ") if debug_info.tools else "Yok" }}</p>
+            <p>Toplam token: {{ debug_info.tokens }}</p>
+          </div>
+        {% endif %}
+      </section>
+    </section>
+  </main>
+</body>
+</html>

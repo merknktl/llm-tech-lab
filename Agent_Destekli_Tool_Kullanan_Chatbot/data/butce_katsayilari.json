@@ -1,0 +1,34 @@
+{
+  "_aciklama": "Sehir ve konfor seviyesine gore gunluk tahmini harcama (TRY, 2025 civari demo degerler)",
+  "varsayilan_sehir_katsayisi": 1.0,
+  "sehirler": {
+    "istanbul": 1.25,
+    "antalya": 1.15,
+    "izmir": 1.1,
+    "ankara": 1.0,
+    "kapadokya": 1.05,
+    "bodrum": 1.2,
+    "bangkok": 0.85,
+    "paris": 1.5,
+    "london": 1.55,
+    "roma": 1.35,
+    "dubai": 1.4
+  },
+  "konfor_gunluk_try": {
+    "ekonomik": {
+      "konaklama": 800,
+      "yemek": 400,
+      "ulasim_aktivite": 350
+    },
+    "orta": {
+      "konaklama": 1800,
+      "yemek": 750,
+      "ulasim_aktivite": 650
+    },
+    "luks": {
+      "konaklama": 4500,
+      "yemek": 1500,
+      "ulasim_aktivite": 1200
+    }
+  }
+}

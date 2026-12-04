@@ -1,0 +1,7 @@
+chromadb
+sentence-transformers
+rank-bm25
+numpy
+groq
+python-dotenv
+datasets
