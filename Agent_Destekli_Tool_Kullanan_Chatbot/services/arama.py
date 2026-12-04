@@ -8,9 +8,8 @@ import re
 from html import unescape
 from urllib.parse import parse_qs, urlparse
 
-import requests
 
-from services.http_client import HTTP_HEADERS, REQUEST_TIMEOUT
+from services.http_client import HTTP_HEADERS, REQUEST_TIMEOUT, get
 
 
 def _strip_tags(value: str) -> str:
@@ -29,7 +28,7 @@ def _google_custom_search(query: str, limit: int) -> list[dict[str, str]] | None
     if not api_key or not cse_id:
         return None
 
-    response = requests.get(
+    response = get(
         "https://www.googleapis.com/customsearch/v1",
         params={
             "key": api_key,
@@ -132,7 +131,7 @@ def _parse_duckduckgo_results(html: str, limit: int) -> list[dict[str, str]]:
 
 def _duckduckgo_search(query: str, limit: int) -> list[dict[str, str]]:
     for url in ["https://html.duckduckgo.com/html/", "https://lite.duckduckgo.com/lite/"]:
-        response = requests.get(
+        response = get(
             url,
             params={"q": query},
             headers=HTTP_HEADERS,
@@ -157,7 +156,7 @@ def google_search(query: str, limit: int = 5) -> tuple[list[dict[str, str]], str
     except Exception:
         pass
 
-    response = requests.get(
+    response = get(
         "https://www.google.com/search",
         params={"q": query, "hl": "tr", "gl": "tr", "num": limit},
         headers=HTTP_HEADERS,
