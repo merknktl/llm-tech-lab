@@ -30,7 +30,7 @@ def _yaz(metin: str) -> None:
 def travel_veriden_parcala() -> list[tuple[str, list[str], dict[str, str]]]:
     belgeler = travel_veri.rag_belgeleri(max_kayit=TRAVEL_MAX_KAYIT)
     if not belgeler:
-        raise SystemExit("travel_veri.py kayit dondurmedi.")
+        raise ValueError("travel_veri.py kayit dondurmedi.")
 
     sonuc: list[tuple[str, list[str], dict[str, str]]] = []
     for belge in belgeler:
@@ -54,34 +54,16 @@ def travel_veriden_parcala() -> list[tuple[str, list[str], dict[str, str]]]:
     return sonuc
 
 
-def main() -> None:
-    _yaz(f"Veri kaynagi: travel_veri.py ({travel_veri._DATASET_ID})")
-
-    client = chromadb.PersistentClient(path=CHROMA_PATH)
-    embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
-        model_name=EMBEDDING_MODEL
-    )
-
-    try:
-        client.delete_collection(KOLEKSIYON_ADI)
-        _yaz("Eski koleksiyon silindi.")
-    except Exception:
-        pass
-
-    koleksiyon = client.create_collection(
-        name=KOLEKSIYON_ADI,
-        embedding_function=embedding_fn,
-        metadata={"hnsw:space": "cosine"},
-    )
-
+def indeksle(koleksiyon) -> None:
     yuklemeler = travel_veriden_parcala()
     if not yuklemeler:
-        raise SystemExit("Indekslenecek parca bulunamadi.")
+        raise ValueError("Indekslenecek parca bulunamadi.")
 
-    toplam_parca = 0
+    documents, ids, metadatas = [], [], []
     for kaynak, parcalar, ek in yuklemeler:
-        ids = [f"{kaynak}_chunk_{i}" for i in range(len(parcalar))]
-        metadatas = [
+        documents.extend(parcalar)
+        ids.extend(f"{kaynak}_chunk_{i}" for i in range(len(parcalar)))
+        metadatas.extend(
             {
                 "kaynak": kaynak,
                 "parca_no": i,
@@ -90,12 +72,23 @@ def main() -> None:
                 "sehir": ek["sehir"],
             }
             for i in range(len(parcalar))
-        ]
-        koleksiyon.add(documents=parcalar, ids=ids, metadatas=metadatas)
-        _yaz(f"  {ek['baslik'][:60]}: {len(parcalar)} parca")
-        toplam_parca += len(parcalar)
+        )
 
-    _yaz(f"\nToplam {len(yuklemeler)} otel, {toplam_parca} parca ChromaDB'ye yuklendi.")
+    koleksiyon.upsert(documents=documents, ids=ids, metadatas=metadatas)
+    _yaz(f"Toplam {len(yuklemeler)} otel, {len(documents)} parca ChromaDB'ye yuklendi.")
+
+
+def main() -> None:
+    client = chromadb.PersistentClient(path=CHROMA_PATH)
+    embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
+        model_name=EMBEDDING_MODEL
+    )
+    koleksiyon = client.get_or_create_collection(
+        name=KOLEKSIYON_ADI,
+        embedding_function=embedding_fn,
+        metadata={"hnsw:space": "cosine"},
+    )
+    indeksle(koleksiyon)
 
 
 if __name__ == "__main__":

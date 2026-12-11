@@ -3,10 +3,9 @@
 
 from __future__ import annotations
 
-import requests
 from langchain.tools import tool
 
-from services.http_client import REQUEST_TIMEOUT
+from services.http_client import REQUEST_TIMEOUT, get
 from services.utils import limit_int
 
 _DESTEKLENEN = {
@@ -49,7 +48,7 @@ def doviz_kuru_getir(
         )
 
     try:
-        response = requests.get(
+        response = get(
             f"https://api.frankfurter.app/latest",
             params={"from": base, "to": target, "amount": amount},
             timeout=REQUEST_TIMEOUT,

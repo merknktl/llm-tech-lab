@@ -3,10 +3,9 @@
 
 from __future__ import annotations
 
-import requests
 from langchain.tools import tool
 
-from services.http_client import HTTP_HEADERS, REQUEST_TIMEOUT
+from services.http_client import HTTP_HEADERS, REQUEST_TIMEOUT, get
 from services.utils import limit_int
 
 _WEATHER_CODES = {
@@ -40,7 +39,7 @@ def hava_durumu_getir(sehir: str, gun_sayisi: str = "5") -> str:
     Parametre: gun_sayisi - kac gunluk tahmin istenir, 1-7 arasi
     """
     days = limit_int(gun_sayisi, default=5, minimum=1, maximum=7)
-    geo_response = requests.get(
+    geo_response = get(
         "https://geocoding-api.open-meteo.com/v1/search",
         params={"name": sehir, "count": 1, "language": "tr", "format": "json"},
         headers=HTTP_HEADERS,
@@ -53,7 +52,7 @@ def hava_durumu_getir(sehir: str, gun_sayisi: str = "5") -> str:
         return f"'{sehir}' icin konum bulunamadi."
 
     location = locations[0]
-    forecast_response = requests.get(
+    forecast_response = get(
         "https://api.open-meteo.com/v1/forecast",
         params={
             "latitude": location["latitude"],

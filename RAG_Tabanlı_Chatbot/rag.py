@@ -21,6 +21,7 @@ import numpy as np
 from chromadb.utils import embedding_functions
 from rank_bm25 import BM25Okapi
 
+from belge_yukle import indeksle
 from config import (
     CHROMA_PATH,
     DEFAULT_ESIK,
@@ -39,15 +40,14 @@ def _koleksiyon_al():
     embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
         model_name=EMBEDDING_MODEL
     )
-    try:
-        return client.get_collection(
-            name=KOLEKSIYON_ADI,
-            embedding_function=embedding_fn,
-        )
-    except Exception:
-        raise SystemExit(
-            "ChromaDB koleksiyonu yok. Once calistirin: python belge_yukle.py"
-        )
+    collection = client.get_or_create_collection(
+        name=KOLEKSIYON_ADI,
+        embedding_function=embedding_fn,
+        metadata={"hnsw:space": "cosine"},
+    )
+    if collection.count() == 0:
+        indeksle(collection)
+    return collection
 
 
 koleksiyon = _koleksiyon_al()
@@ -61,7 +61,7 @@ def _bm25_hazirla() -> tuple[BM25Okapi, list[str], list[dict], list[str]]:
     # Chroma: include icinde "ids" yeni surumlerde gecersiz; ids yine doner.
     data = koleksiyon.get(include=["documents", "metadatas"])
     if not data["documents"]:
-        raise SystemExit("Koleksiyon bos. Once: python belge_yukle.py")
+        raise ValueError("Chroma koleksiyonu bos.")
 
     docs = data["documents"]
     metas = data["metadatas"]
