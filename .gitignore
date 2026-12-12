@@ -19,3 +19,4 @@ coverage/
 .idea/
 .vscode/
 *.iml
+.env
