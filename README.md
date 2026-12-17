@@ -1,4 +1,4 @@
-<h1 align="center">🧠 LLM Teknolojileri Laboratuvarı: Basit → RAG → Ajan 🔬</h1>
+<h1 align="center">🧠Karşılaştırma için LLM Teknolojileri Laboratuvarı: Basit → RAG → Ajan 🔬</h1>
 
 <p align="center"><b>Basit LLM → RAG → Ajan</b> · aynı veri, aynı LLM, üç farklı mimari</p>
 
