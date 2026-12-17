@@ -3,6 +3,7 @@
 <h3 align="center">"LLM'e giriş yaptın, dünya kadar teknoloji var. Hangi durumda hangisini kullanmalısın?"</h3>
 
 <p align="center"><i>Bunu anlamanın en iyi yolu: kıyaslanabilecek somut bir proje çıkarmak.</i></p>
+<p align="center"><sub>💬 Arayüz olarak chatbot seçildi çünkü her teknolojinin etkisini <b>soru sor, cevabı gör</b> şeklinde en net gösteren format bu. Bugün LLM'ler daha çok arka planda; karar destek, belge analizi ve otomasyon sistemlerinde çalışıyor ve bu sistemlerin altındaki parçalar (embedding, RAG, ajan) burada kıyaslananlarla aynı.</sub></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/Lisans-MIT-2EA043?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="Lisans: MIT"></a>
