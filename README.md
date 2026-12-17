@@ -103,7 +103,7 @@
 
 ## 🎯 Asıl Fikir
 
-LLM öğrenmeye başlayınca karşına bir sürü kavram çıkıyor: **embedding, vektör veritabanı, RAG, hibrit arama, ajan, tool calling...** Hepsi bir şeyi daha iyi yapıyor ama hepsinin bir bedeli var.
+LLM öğrenmeye başlayınca karşına bir sürü kavram çıkıyor: **embedding, vektör veritabanı, RAG, hibrit arama, ajan, tool calling...** Hepsi bir şeyi daha iyi yapıyor ama hepsinin bir bedeli var...
 
 Bu projede sorduğum soru şu:
 
@@ -219,7 +219,10 @@ LLM artık sadece cevap vermiyor, **hangi aracı kullanacağına kendisi karar v
 python -B scripts/karsilastir.py
 ```
 
-### Sonuçlar
+### Sonuçlar 🏆 çıkarılacak dersler 💡📝
+⏳ Gecikmenin asıl kaynağı veri araması değil, LLM çağrılarıdır: arama yerelde milisaniyeler sürer, her ek LLM çağrısı ise süreyi ve maliyeti artırır.** Bu yüzden Gelişmiş RAG (3 çağrı) ve Ajan (2+ çağrı, aradığını bulamazsa daha fazla) en yavaş seçeneklerdir.** ⏳
+
+Doğruluk	Ort. süre (sn)	Ort. LLM çağrısı	Ort. token
 <!-- TODO: karsilastir.py çıktısındaki özet tabloyu buraya yapıştır -->
 
 | | Doğruluk | Ort. süre (sn) | Ort. LLM çağrısı | Ort. token |
