@@ -5,7 +5,7 @@ from langchain.tools import tool
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 
-from services.utils import limit_int
+from ..services.utils import limit_int
 
 _parser = StrOutputParser()
 
@@ -34,7 +34,7 @@ def _plan_chain_al():
     """LLM zincirini ilk cagrida olusturur (import sirasinda Groq yuklenmez)."""
     global _plan_chain
     if _plan_chain is None:
-        from services.llm import get_llm
+        from ..services.llm import get_llm
 
         _plan_chain = _plan_prompt | get_llm(0.4) | _parser
     return _plan_chain

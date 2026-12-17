@@ -1,21 +1,20 @@
-# =============================================================================
-# SEVIYE 3 — AGENT (ReAct + LangChain create_agent)
-# =============================================================================
-# Akis: Kullanici -> LLM plan -> Tool -> Gozlem -> ... -> Cevap
-# Araclar: tools/ | Ortak kod: services/ | Web: web_app.py
-# Kurallar: textkurallar.md | text.md
-# =============================================================================
+"""Groq ile gezi araçlarını seçen LangChain ajanı."""
 
 from __future__ import annotations
 
+import sys
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 from langchain.agents import create_agent
 from langchain_core.callbacks import BaseCallbackHandler
 
-from services.llm import get_llm
-from tools import TUM_ARACLAR
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from Agent_Destekli_Tool_Kullanan_Chatbot.services.llm import get_llm
+from Agent_Destekli_Tool_Kullanan_Chatbot.tools import TUM_ARACLAR
 
 
 class KisaDebugCallback(BaseCallbackHandler):

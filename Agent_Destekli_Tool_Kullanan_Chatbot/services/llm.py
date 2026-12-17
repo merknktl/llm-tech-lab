@@ -5,8 +5,8 @@ import os
 import httpx
 from langchain_groq import ChatGroq
 
-from groq_env import get_groq_api_key
-from services.http_client import tls_context
+from ..groq_env import get_groq_api_key
+from .http_client import tls_context
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 

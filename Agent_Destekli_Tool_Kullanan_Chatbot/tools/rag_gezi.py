@@ -1,43 +1,6 @@
-# =============================================================================
-# SEVIYE 3 — OPSIYONEL RAG TOOL
-# =============================================================================
-# Seviye 2 (RAG_Tabanli_Chatbot) vektor aramasini agent araci olarak cagirir.
-# Chroma indeksi yoksa kullaniciya belge_yukle.py calistirmasini soyler.
-# =============================================================================
-
-from __future__ import annotations
-
-import sys
-from pathlib import Path
+"""Ajanın gerektiğinde çağırdığı RAG aracı."""
 
 from langchain.tools import tool
-
-# Proje kokunden RAG modulune erisim
-_PROJE_KOK = Path(__file__).resolve().parent.parent.parent
-_RAG_KLASOR = _PROJE_KOK / "RAG_Tabanlı_Chatbot"
-
-
-def _purge_rag_import_cakismalari() -> None:
-    """Basit_Chatbot 'utils'/'travel_veri' yukluyse RAG modulunu kirar; arac cagrisindan once temizle."""
-    cakisan = {"rag", "utils", "travel_veri", "config", "text_splitter", "belge_yukle"}
-    for key in list(sys.modules):
-        base = key.split(".", 1)[0]
-        if base in cakisan:
-            del sys.modules[key]
-
-
-def _rag_yanit_al(soru: str, gelismis: bool = True) -> dict:
-    if not _RAG_KLASOR.is_dir():
-        raise FileNotFoundError(f"RAG klasoru bulunamadi: {_RAG_KLASOR}")
-
-    rag_path = str(_RAG_KLASOR)
-    if rag_path not in sys.path:
-        sys.path.insert(0, rag_path)
-
-    _purge_rag_import_cakismalari()
-    from rag import rag_yanit  # noqa: WPS433 — bilincli gec import
-
-    return rag_yanit(soru, gelismis=gelismis)
 
 
 @tool
@@ -49,7 +12,9 @@ def rag_gezi_ara(soru: str) -> str:
     Parametre: soru - veri setine yonelik soru (ornek: 'Holiday Inn iptal kosulu')
     """
     try:
-        sonuc = _rag_yanit_al(soru)
+        from RAG_Tabanlı_Chatbot.rag import rag_yanit
+
+        sonuc = rag_yanit(soru, gelismis=True)
     except FileNotFoundError as exc:
         return str(exc)
     except SystemExit as exc:

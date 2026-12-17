@@ -9,7 +9,7 @@ from html import unescape
 from urllib.parse import parse_qs, urlparse
 
 
-from services.http_client import HTTP_HEADERS, REQUEST_TIMEOUT, get
+from .http_client import HTTP_HEADERS, REQUEST_TIMEOUT, get
 
 
 def _strip_tags(value: str) -> str:

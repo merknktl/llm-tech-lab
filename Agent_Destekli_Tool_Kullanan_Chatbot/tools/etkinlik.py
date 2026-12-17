@@ -3,7 +3,7 @@
 
 from langchain.tools import tool
 
-from services.arama import format_event_results, google_search
+from ..services.arama import format_event_results, google_search
 
 
 def _etkinlik_ara(etiket: str, sorgu_eki: str, sehir: str, tarih_araligi: str) -> str:

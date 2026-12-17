@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 import ssl
 import sys
-from importlib import import_module
 from pathlib import Path
 from threading import RLock
 
@@ -15,16 +14,9 @@ from flask import Flask, jsonify, request
 
 ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
-BOTS = {
-    "simple": ("Basit_Chatbot", "gezi_sohbet"),
-    "rag": ("RAG_Tabanlı_Chatbot", "rag"),
-    "agent": ("Agent_Destekli_Tool_Kullanan_Chatbot", "tatil_agent"),
-}
-BOT_MODULES = {
-    "gezi_sohbet", "baglam", "travel_veri", "utils",
-    "rag", "config", "text_splitter", "belge_yukle",
-    "tatil_agent", "groq_env", "tools", "services",
-}
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
 BOT_LOCK = RLock()
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 load_dotenv(ENV_FILE)
@@ -33,31 +25,29 @@ app = Flask(__name__)
 
 
 def run_chat(kind: str, message: str, data: dict) -> dict:
-    folder, module_name = BOTS[kind]
-    # Botlar bagimsiz da calistigi icin bazi modullerin adlari ortaktir.
+    # İlk istekte yalnızca seçilen botu yükle. Model ve veri sonraki isteklerde paylaşılır.
     with BOT_LOCK:
-        original_path = sys.path[:]
-        for name in tuple(sys.modules):
-            if name.partition(".")[0] in BOT_MODULES:
-                sys.modules.pop(name, None)
-        sys.path.insert(0, str(ROOT / folder))
-        try:
-            bot = import_module(module_name)
-            if kind == "simple":
-                reply, records = bot.tek_cevap(message, data.get("history", []))
-                return {"reply": reply, "records": records}
-            if kind == "rag":
-                result = bot.rag_yanit(message, gelismis=bool(data.get("gelismis", False)))
-                return {
-                    "reply": result["yanit"],
-                    "sources": result["kaynaklar"],
-                    "confidence": result["guven"],
-                    "not_found": result["bulunamadi"],
-                }
-            reply, debug = bot.run_agent(message)
+        if kind == "simple":
+            from Basit_Chatbot.gezi_sohbet import tek_cevap
+
+            reply, records = tek_cevap(message, data.get("history", []))
+            return {"reply": reply, "records": records}
+        if kind == "rag":
+            from RAG_Tabanlı_Chatbot.rag import rag_yanit
+
+            result = rag_yanit(message, gelismis=bool(data.get("gelismis", False)))
+            return {
+                "reply": result["yanit"],
+                "sources": result["kaynaklar"],
+                "confidence": result["guven"],
+                "not_found": result["bulunamadi"],
+            }
+        if kind == "agent":
+            from Agent_Destekli_Tool_Kullanan_Chatbot.tatil_agent import run_agent
+
+            reply, debug = run_agent(message)
             return {"reply": reply, "tools": debug.tool_cagrilari, "tokens": debug.total_tokens}
-        finally:
-            sys.path[:] = original_path
+        raise ValueError("Bilinmeyen chatbot")
 
 
 def gemini_key() -> str:

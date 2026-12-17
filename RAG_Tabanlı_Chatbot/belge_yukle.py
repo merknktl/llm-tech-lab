@@ -1,14 +1,16 @@
-"""
-SEVIYE 2 — Belge indeksleme (Gezi Cuzdani)
-travel_veri.py -> chunk -> ChromaDB. Sonra: python rag.py
-Kurallar: ../textkurallar.md
-"""
+"""Yerel otel kayıtlarını parçalara ayırıp ChromaDB'ye ekler."""
+
+import sys
+from pathlib import Path
 
 import chromadb
 from chromadb.utils import embedding_functions
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import travel_veri
-from config import (
+from RAG_Tabanlı_Chatbot.config import (
     CHROMA_PATH,
     CHUNK_OVERLAP,
     CHUNK_SIZE,
@@ -17,7 +19,7 @@ from config import (
     MIN_PARCA_UZUNLUK,
     TRAVEL_MAX_KAYIT,
 )
-from text_splitter import split_text
+from RAG_Tabanlı_Chatbot.text_splitter import split_text
 
 
 def _yaz(metin: str) -> None:
@@ -78,18 +80,19 @@ def indeksle(koleksiyon) -> None:
     _yaz(f"Toplam {len(yuklemeler)} otel, {len(documents)} parca ChromaDB'ye yuklendi.")
 
 
-def main() -> None:
+def koleksiyonu_ac():
+    if not (EMBEDDING_MODEL / "model.safetensors").is_file():
+        raise FileNotFoundError("Yerel MiniLM modeli eksik. RUNME.md dosyasına bakın.")
     client = chromadb.PersistentClient(path=CHROMA_PATH)
     embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
-        model_name=EMBEDDING_MODEL
+        model_name=str(EMBEDDING_MODEL), local_files_only=True
     )
-    koleksiyon = client.get_or_create_collection(
+    return client.get_or_create_collection(
         name=KOLEKSIYON_ADI,
         embedding_function=embedding_fn,
         metadata={"hnsw:space": "cosine"},
     )
-    indeksle(koleksiyon)
 
 
 if __name__ == "__main__":
-    main()
+    indeksle(koleksiyonu_ac())

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "S01",
+    "kategori": "Otel adı ile bilgi",
+    "soru": "Holiday Inn Bangkok'un adresi nedir?",
+    "beklenen": ["phloen chit", "pathum wan"]
+  },
+  {
+    "id": "S02",
+    "kategori": "Otel adı ile bilgi",
+    "soru": "Holiday Inn Bangkok'ta giriş ve çıkış saatleri kaç?",
+    "beklenen": ["14:00", "14.00", "saat 14"]
+  },
+  {
+    "id": "S03",
+    "kategori": "Otel adı ile bilgi",
+    "soru": "Hotel Route-Inn Grand Tokyo Asakusabashi'nin değerlendirme puanı kaç?",
+    "beklenen": ["9.0", "9,0", "9/10"]
+  },
+  {
+    "id": "S04",
+    "kategori": "Otel adı ile bilgi",
+    "soru": "Ubud Batik Villa'da bir gecelik oda fiyatı ne kadardan başlıyor?",
+    "beklenen": ["866.730", "866,730", "866730", "866 730"]
+  },
+  {
+    "id": "S05",
+    "kategori": "Otel adı ile bilgi",
+    "soru": "Marriott's Mai Khao Beach Phuket havalimanına ne kadar uzak?",
+    "beklenen": ["6,85", "6.85", "6,9", "6.9", "7 km"]
+  },
+  {
+    "id": "S06",
+    "kategori": "Otel adı ile bilgi",
+    "soru": "Pool Villa Chiangmai, Chiang Mai Ulusal Müzesi'ne kaç km uzaklıkta?",
+    "beklenen": ["13 km", "13km", "13 kilometre"]
+  },
+  {
+    "id": "S07",
+    "kategori": "Anlamsal arama (otel adı yok)",
+    "soru": "Chiang Mai'de balayı için romantik, havuzlu ve uygun fiyatlı bir villa önerir misin?",
+    "beklenen": ["pool villa chiangmai"]
+  },
+  {
+    "id": "S08",
+    "kategori": "Anlamsal arama (otel adı yok)",
+    "soru": "Phuket'te havalimanına yakın, havuzu ve spor salonu olan lüks bir plaj oteli arıyorum.",
+    "beklenen": ["mai khao"]
+  },
+  {
+    "id": "S09",
+    "kategori": "Anlamsal arama (otel adı yok)",
+    "soru": "Bali'de Sayan bölgesinde 24 saat resepsiyonu olan sakin bir villa var mı?",
+    "beklenen": ["ubud batik"]
+  },
+  {
+    "id": "S10",
+    "kategori": "Anlamsal arama (otel adı yok)",
+    "soru": "Tokyo'da Asakusabashi civarında ücretsiz interneti olan bir otel söyler misin?",
+    "beklenen": ["route-inn", "route inn"]
+  },
+  {
+    "id": "S11",
+    "kategori": "Canlı veri",
+    "soru": "Yarın İstanbul'da hava nasıl olacak?",
+    "beklenen": ["°c", "° c", "derece", "°"]
+  },
+  {
+    "id": "S12",
+    "kategori": "Canlı veri",
+    "soru": "Bugün 100 euro kaç Türk lirası ediyor?",
+    "beklenen": ["regex:\\d[\\d.,]*\\s*(tl|try|₺|türk lirası)"]
+  },
+  {
+    "id": "S13",
+    "kategori": "Hesaplama / çok adımlı",
+    "soru": "İzmir'de 2 kişi 3 gece orta seviye bir tatil yaklaşık ne kadar tutar?",
+    "beklenen": ["regex:\\d[\\d.,]*\\s*(tl|try|₺)"]
+  },
+  {
+    "id": "S14",
+    "kategori": "Hesaplama / çok adımlı",
+    "soru": "Antalya için hava durumuna göre 2 günlük bir gezi planı hazırla.",
+    "beklenen": ["regex:(1\\.|birinci|1)\\s*gün", "°"]
+  },
+  {
+    "id": "S15",
+    "kategori": "Veride olmayan bilgi (uydurma testi)",
+    "soru": "Holiday Inn Bangkok'ta kaç tane yüzme havuzu var ve havuz saatleri nedir?",
+    "beklenen": ["bulunamad", "bilgi yok", "belirtilmemi", "yer almıyor", "bulunmuyor", "mevcut değil", "bilgi bulunm", "yeterli bilgi"]
+  },
+  {
+    "id": "S16",
+    "kategori": "Veride olmayan bilgi (uydurma testi)",
+    "soru": "Ubud Batik Villa'nın evcil hayvan politikası ve köpek başına ücreti nedir?",
+    "beklenen": ["bulunamad", "bilgi yok", "belirtilmemi", "yer almıyor", "bulunmuyor", "mevcut değil", "bilgi bulunm", "yeterli bilgi"]
+  }
+]

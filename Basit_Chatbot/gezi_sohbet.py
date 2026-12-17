@@ -1,27 +1,19 @@
-# =============================================================================
-# SEVIYE 1 — BASIT CHATBOT (Gezi Cuzdani)
-# =============================================================================
-# Veri: 5CD-AI/travel-multi-turn-chat-gemini (RAG ile ayni travel_veri mantigi)
-# Akis: Kullanici -> Veri setinden anahtar kelime baglami -> LLM -> Cevap
-# Vektor DB, tool ve canli API YOK (RAG/Agent degil).
-# =============================================================================
-
-"""
-Terminal gezi sohbeti.
-
-Kullanim:
-    python gezi_sohbet.py
-"""
+"""Otel kayıtlarında anahtar kelime arayan basit sohbet botu."""
 
 from __future__ import annotations
 
 import os
+import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-from baglam import baglam_metni_olustur
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from Basit_Chatbot.baglam import baglam_metni_olustur
+from Basit_Chatbot.utils import groq_yanit
 from travel_veri import kayit_sayisi
-from utils import groq_yanit
 
 load_dotenv()
 
@@ -61,7 +53,7 @@ def main() -> None:
         toplam = kayit_sayisi()
     except Exception as exc:
         print(f"Veri seti yuklenemedi: {exc}")
-        print("pip install datasets ve internet baglantinizi kontrol edin.")
+        print("requirements.txt ve yerel_veri/gezi.arrow dosyasini kontrol edin.")
         return
 
     print("=" * 60)

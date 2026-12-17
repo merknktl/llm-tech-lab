@@ -1,40 +1,70 @@
 # Gezi Cüzdanı
+## Çalıştırma
 
-Flutter uygulamasında üç gezi asistanı var. **Basit** bot anahtar kelimeyle gezi verisinden bağlam bulur. **RAG** botu Chroma indeksinde arama yapar. **Ajan** botu hava durumu ve bütçe gibi araçları kullanır.
+PowerShell'de iki terminal açın. İkisinde de `pubspec.yaml` dosyasının bulunduğu proje klasörünü kullanın.
 
-## Windows’ta hızlı başlatma
-
-Cursor’da **File → Open Folder** ile içinde `pubspec.yaml` olan **`GeziCuzdani-main`** klasörünü aç. İki terminali de bu klasörden başlat.
-
-### Terminal 1 · Python API
+**1. Python API**
 
 ```powershell
 & ".\.venv_gezi\Scripts\python.exe" -B ".\integration_api\mobile_chat_api.py"
 ```
 
-Komutu başındaki `&` ile birlikte kopyala. Yoldaki `.\` öneki, PowerShell’e dosyayı mevcut klasörde aramasını söyler. Bu terminali açık bırak. API’nin açıldığını tarayıcıda [sağlık kontrolü](http://127.0.0.1:8787/health) sayfasından görebilirsin. JSON yanıtı gelirse Python sunucusu isteğe cevap veriyor.
+Terminal açık kalsın. [Sağlık kontrolü](http://127.0.0.1:8787/health) sayfasında `ok` alanı `true` ise API hazırdır.
 
-### Terminal 2 · Flutter
+**2. Flutter uygulaması**
 
 ```powershell
 flutter run -d chrome
 ```
 
-Uygulama Chrome’da açılınca **Basit**, **RAG** veya **Ajan** botunu seç. İlk deneme için **Basit** bota `merhaba` yaz. Durdurmak için ilgili terminalde **Ctrl+C**’ye bas.
+Giriş yaptıktan sonra sohbet menüsünden bir bot seçin.
 
-## API anahtarları
+| Bot | Nasıl çalışır? | Örnek soru |
+| --- | --- | --- |
+| Basit | Otel adlarında ve şehirlerde anahtar kelime arar. | Bangkok'ta hangi oteller var? |
+| RAG | MiniLM ile soruyu bir vektöre dönüştürür. ChromaDB'den benzer metinleri bulur. | Holiday Inn için iptal koşulları neler? |
+| Ajan | Soruyu yanıtlamak için bütçe, hava durumu veya otel araması gibi araçlar seçer. | İzmir'de iki kişi için üç gecelik bütçe hesapla. |
 
-Anahtarları `pubspec.yaml` ile aynı klasördeki `.env` dosyasına yaz. Üç chatbot için Groq anahtarını, plan sonrası Gemini önerileri için [Google AI Studio](https://aistudio.google.com/apikey) anahtarını kullan. `.env` dosyası Git tarafından yok sayılır.
+**Ajanı ayrı bir web sayfasında açmak için** aşağıdaki komutu çalıştırın ve [yerel sayfayı](http://127.0.0.1:5000/) açın. Bu sayfa Flutter'dan bağımsız çalışır.
 
-```dotenv
-GROQ_API_KEY=buraya_kendi_anahtarini_yaz
-GEMINI_API_KEY=buraya_google_ai_studio_anahtarini_yaz
+```powershell
+& ".\.venv_gezi\Scripts\python.exe" -B ".\Agent_Destekli_Tool_Kullanan_Chatbot\web_app.py"
 ```
 
-`.env` dosyasını değiştirdiğinde Python API’yi yeniden başlat. Groq konsolunu kapatabilirsin.
+## Yerel dosyalar
 
-## Bu kopyayla ilgili notlar
+Üç bot aynı `travel_veri.py` dosyasını kullanır. İlk aramada veri veya model yüklenirken biraz bekleyebilirsiniz.
 
-- Python komutu mevcut `.venv_gezi` ortamını ve Python 3.12’yi kullanır.
-- İlk RAG isteği, Chroma indeksi boşsa Hugging Face verisinden bir indeks oluşturur. Bu işlem sonraki isteklerden daha uzun sürer.
-- Gemini anahtarı eksikse veya öneri isteği başarısız olursa uygulama yerel planı ve öneriyi göstermeye devam eder.
+- `yerel_veri/gezi.arrow` dosyası [gezi veri kümesinin](https://huggingface.co/datasets/5CD-AI/travel-multi-turn-chat-gemini) 34.405 otel kaydını içerir.
+- `yerel_veri/all-MiniLM-L6-v2/` klasörü [MiniLM modelini](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) ve metin işleme dosyalarını içerir.
+- `chroma_db/` klasöründeki hazır RAG indeksinde 1.101 metin parçası bulunur. İndeks boşsa ilk RAG isteği `RAG_Tabanlı_Chatbot/config.py` ayarına göre ilk 60 oteli işler.
+
+Veri araması yerel çalışır. Groq yanıtları, Firebase girişi ve canlı hava durumu gibi hizmetler internet gerektirir.
+
+## Başka bilgisayara taşıma
+
+`.gitignore` dosyasını projeye yükleyin. Bu dosyanın kuralları da GitHub'a eklenir ve clone ile gelir. `yerel_veri/`, `chroma_db/`, sanal ortam ve `.env` yüklenmez. Böylece model, veri, üretilen arama indeksi ve gizli anahtarlar depoya gitmez.
+
+Yeni bilgisayarda Python 3.12 ve Flutter kuruluysa clone sonrası proje klasöründe bu komutları bir kez çalıştırın. İnternet bağlantısı gerekir. Eksik iki dosya indirilir. Toplam indirme yaklaşık 567 MB'tır.
+
+```powershell
+py -3.12 -m venv .venv_gezi
+& ".\.venv_gezi\Scripts\python.exe" -m pip install -r requirements.txt
+& ".\.venv_gezi\Scripts\python.exe" -B ".\scripts\setup_assets.py"
+flutter pub get
+```
+
+`scripts/setup_assets.py`, Hugging Face'den veri setini ve embedding modelini indirip doğrudan uygulamanın okuduğu `yerel_veri/` içine koyar. RAG'ın vektör indeksi ilk sorguda otomatik hazırlanır. İlk sorgu daha uzun sürebilir.
+
+Proje klasöründe gizli anahtarlar için `.env` dosyası oluşturun ve kendi anahtarınızı ekleyin:
+
+```dotenv
+GROQ_API_KEY=kendi_groq_anahtarin
+GEMINI_API_KEY=kendi_gemini_anahtarin
+```
+
+`GROQ_API_KEY` üç bot için gereklidir. `GEMINI_API_KEY` plan sonrası Gemini önerileri için isteğe bağlıdır. Anahtarları GitHub'a yüklemeyin.
+
+## Test
+
+`flutter test` üç sohbet ekranının mesajı doğru API adresine gönderdiğini ve yanıtı gösterdiğini örnek yanıtlarla sınar. Canlı API anahtarı kullanmaz.

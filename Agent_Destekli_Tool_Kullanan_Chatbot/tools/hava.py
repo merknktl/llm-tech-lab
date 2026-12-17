@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from langchain.tools import tool
 
-from services.http_client import HTTP_HEADERS, REQUEST_TIMEOUT, get
-from services.utils import limit_int
+from ..services.http_client import HTTP_HEADERS, REQUEST_TIMEOUT, get
+from ..services.utils import limit_int
 
 _WEATHER_CODES = {
     0: "Acik",

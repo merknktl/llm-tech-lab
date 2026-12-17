@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from langchain.tools import tool
 
-from services.http_client import REQUEST_TIMEOUT, get
-from services.utils import limit_int
+from ..services.http_client import REQUEST_TIMEOUT, get
+from ..services.utils import limit_int
 
 _DESTEKLENEN = {
     "try", "usd", "eur", "gbp", "chf", "jpy", "thb", "aed", "rub", "cad", "aud",

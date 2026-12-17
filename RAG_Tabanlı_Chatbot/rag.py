@@ -1,56 +1,25 @@
-"""
-SEVIYE 2 — RAG Tabanli Chatbot (Gezi Cuzdani)
-=============================================================================
-Akis: Kullanici -> Vektor/BM25 arama -> Baglam -> LLM -> Cevap
-Tool, canli API ve agent YOK. Kurallar: ../textkurallar.md | ../text.md
-=============================================================================
-
-Birlesik RAG: vektor arama, hibrit (vektor+BM25), sorgu genisletme, dogrulama.
-Veri: travel_veri.py -> belge_yukle.py -> chroma_db
-
-Kullanim:
-  1. .env icinde GROQ_API_KEY tanimla
-  2. python belge_yukle.py
-  3. python rag.py
-"""
+"""Otel kayıtlarında vektör araması ve isteğe bağlı BM25 araması."""
 
 from __future__ import annotations
 
-import chromadb
+import sys
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import numpy as np
-from chromadb.utils import embedding_functions
 from rank_bm25 import BM25Okapi
 
-from belge_yukle import indeksle
-from config import (
-    CHROMA_PATH,
-    DEFAULT_ESIK,
-    DEFAULT_TOP_K,
-    EMBEDDING_MODEL,
-    HYBRID_ALPHA,
-    KOLEKSIYON_ADI,
-)
-from utils import llm_yanit
+from RAG_Tabanlı_Chatbot.belge_yukle import indeksle, koleksiyonu_ac
+from RAG_Tabanlı_Chatbot.config import DEFAULT_ESIK, DEFAULT_TOP_K, HYBRID_ALPHA
+from RAG_Tabanlı_Chatbot.utils import llm_yanit
 
-_bm25_cache: tuple[BM25Okapi, list[str], list[dict], list[str]] | None = None
+koleksiyon = koleksiyonu_ac()
+if koleksiyon.count() == 0:
+    indeksle(koleksiyon)
 
-
-def _koleksiyon_al():
-    client = chromadb.PersistentClient(path=CHROMA_PATH)
-    embedding_fn = embedding_functions.SentenceTransformerEmbeddingFunction(
-        model_name=EMBEDDING_MODEL
-    )
-    collection = client.get_or_create_collection(
-        name=KOLEKSIYON_ADI,
-        embedding_function=embedding_fn,
-        metadata={"hnsw:space": "cosine"},
-    )
-    if collection.count() == 0:
-        indeksle(collection)
-    return collection
-
-
-koleksiyon = _koleksiyon_al()
+_bm25_cache = None
 
 
 def _bm25_hazirla() -> tuple[BM25Okapi, list[str], list[dict], list[str]]:

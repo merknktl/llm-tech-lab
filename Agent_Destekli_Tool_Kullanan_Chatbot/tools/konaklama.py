@@ -3,7 +3,7 @@
 
 from langchain.tools import tool
 
-from services.utils import limit_int
+from ..services.utils import limit_int
 from travel_veri import otel_ara, otel_detay
 
 

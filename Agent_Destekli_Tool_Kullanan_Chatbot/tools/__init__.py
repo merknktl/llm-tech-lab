@@ -5,14 +5,14 @@
 # Kurallar: textkurallar.md | text.md
 # =============================================================================
 
-from tools.butce import tatil_butcesi_hesapla
-from tools.doviz import doviz_kuru_getir
-from tools.etkinlik import ucretli_etkinlikleri_google_ara, ucretsiz_etkinlikleri_google_ara
-from tools.gezi_plani import gezi_plani_olustur
-from tools.hava import hava_durumu_getir
-from tools.konaklama import konaklama_detay_getir, konaklama_veritabani_ara
-from tools.rag_gezi import rag_gezi_ara
-from tools.tarih import bugunun_tarihi
+from .butce import tatil_butcesi_hesapla
+from .doviz import doviz_kuru_getir
+from .etkinlik import ucretli_etkinlikleri_google_ara, ucretsiz_etkinlikleri_google_ara
+from .gezi_plani import gezi_plani_olustur
+from .hava import hava_durumu_getir
+from .konaklama import konaklama_detay_getir, konaklama_veritabani_ara
+from .rag_gezi import rag_gezi_ara
+from .tarih import bugunun_tarihi
 
 TUM_ARACLAR = [
     hava_durumu_getir,

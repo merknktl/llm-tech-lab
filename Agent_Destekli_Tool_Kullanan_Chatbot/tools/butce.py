@@ -9,7 +9,7 @@ from pathlib import Path
 
 from langchain.tools import tool
 
-from services.utils import limit_int
+from ..services.utils import limit_int
 
 _DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "butce_katsayilari.json"
 _KONFOR_SECENEKLERI = ("ekonomik", "orta", "luks")

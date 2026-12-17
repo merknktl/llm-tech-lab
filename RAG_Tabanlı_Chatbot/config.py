@@ -3,27 +3,13 @@
 import os
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-
-
-def _chroma_path() -> str:
-    """OneDrive altinda HNSW indeksi bozulabiliyor; Windows'ta yerel AppData kullan."""
-    override = os.getenv("CHROMA_PATH", "").strip()
-    if override:
-        return override
-    if os.name == "nt":
-        local = os.environ.get("LOCALAPPDATA", "")
-        if local:
-            return str(Path(local) / "GeziCuzdani" / "chroma_db")
-    return str(BASE_DIR / "chroma_db")
-
-
-CHROMA_PATH = _chroma_path()
+ROOT = Path(__file__).resolve().parents[1]
+CHROMA_PATH = os.getenv("CHROMA_PATH", "").strip() or str(ROOT / "chroma_db")
+EMBEDDING_MODEL = ROOT / "yerel_veri" / "all-MiniLM-L6-v2"
 KOLEKSIYON_ADI = "teknik_belgeler"
 
 # None = tum kayitlar (belge_yukle uzun surer). Demo / hizli indeks: 60
 TRAVEL_MAX_KAYIT: int | None = 60
-EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
 CHUNK_SIZE = 400
 CHUNK_OVERLAP = 80

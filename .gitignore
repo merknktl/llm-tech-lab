@@ -20,3 +20,4 @@ coverage/
 .vscode/
 *.iml
 .env
+yerel_veri/
