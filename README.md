@@ -181,10 +181,17 @@ LLM artık sadece cevap vermiyor, **hangi aracı kullanacağına kendisi karar v
 python -B scripts/karsilastir.py
 ```
 
+
+
+
+
+
 ### Sonuçlar
 <!-- TODO: karsilastir.py çıktısındaki özet tabloyu buraya yapıştır -->
 
-<h3 align="center">Gecikmenin asıl kaynağı veri araması değil, LLM çağrılarıdır: arama yerelde milisaniyeler sürer, her ek LLM çağrısı ise süreyi ve maliyeti artırır. Bu yüzden Gelişmiş RAG (3 çağrı) ve Ajan (2+ çağrı, aradığını bulamazsa daha fazla) en yavaş seçeneklerdir.</h3>
+
+
+<h3 align="center">⏳⏳⏳  Gecikmenin asıl kaynağı veri araması değil, LLM çağrılarıdır: arama yerelde milisaniyeler sürer, her ek LLM çağrısı ise süreyi ve maliyeti artırır. Bu yüzden Gelişmiş RAG (3 çağrı) ve Ajan (2+ çağrı, aradığını bulamazsa daha fazla) en yavaş seçeneklerdir.  ⏳⏳⏳</h3>
 
 | | Doğruluk | Ort. süre (sn) | Ort. LLM çağrısı | Ort. token |
 |---|---|---|---|---|
