@@ -94,7 +94,7 @@
   </tr>
 </table>
 
-<h3 align="center">🚀 "Bir LLM uygulamasına RAG, Embedding veya Ajan eklersem bu teknolojiler neyi değiştiri?"</h3>
+<h3 align="center">🚀 "Bir LLM uygulamasına RAG, Embedding veya Ajan eklersem bu teknolojiler neyi değiştirir?"</h3>
 
 <p align="center"><i>Bu repo bir uygulamadan çok bir karşılaştırma çalışmasıdır: LLM ekosistemindeki temel teknolojileri tek tek ekleyip her birinin doğruluğa, maliyete, gecikmeye ve halüsinasyon riskine etkisini gösterir.</i></p>
 
